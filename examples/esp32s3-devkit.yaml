@@ -1,0 +1,81 @@
+# An ESP32-S3 dev board (ESP32-S3-DevKitC-1, 8 MB flash) as a vØrk Lite
+# device. It finds a full node itself (mDNS on the LAN, else vØrk's bootstrap
+# node) and makes its own vØrk identity; its log shows the link to paste into
+# your vØrk dashboard (Devices). The Wi-Fi password is in secrets.yaml.
+esphome:
+  name: esp32s3-vork
+  friendly_name: vØrk Lite
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+    advanced:
+      # vØrk Lite's signing and key agreement need more than the default 8 kB.
+      loop_task_stack_size: 16384
+
+external_components:
+  - source: github://vooteleaer/esphome-vork-lite@v0.1.0
+    components: [vork_lite]
+
+logger:
+  level: DEBUG
+  logs:
+    sensor: INFO
+    component: INFO
+    wifi_signal: INFO
+    internal_temperature: INFO
+    uptime: INFO
+    api: DEBUG
+    api.service: INFO
+    scheduler: INFO
+    wifi: DEBUG
+    light: INFO
+  # The board's USB is a CP210x on UART0 (not the S3's own USB).
+  hardware_uart: UART0
+
+# Home Assistant reaches it over vØrk and finds it by mDNS (announced by the
+# owner's nodes); with no key here, HA gives it one when it adds it.
+api:
+  encryption: {}
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+vork_lite:
+  name: esp32s3-vork
+  # Whom it lets in: the owner who links it with the code in its log, and the
+  # owner's other devices (kept in flash).
+
+# What the board has: the chip's temperature, the boot button, the RGB LED.
+sensor:
+  - platform: internal_temperature
+    name: Chip temperature
+  - platform: wifi_signal
+    name: Wi-Fi signal
+    update_interval: 60s
+  - platform: uptime
+    name: Uptime
+
+binary_sensor:
+  - platform: gpio
+    name: Boot button
+    pin:
+      number: GPIO0
+      inverted: true
+      ignore_strapping_warning: true
+      mode:
+        input: true
+        pullup: true
+
+light:
+  - platform: esp32_rmt_led_strip
+    name: LED
+    pin: GPIO48
+    num_leds: 1
+    chipset: ws2812
+    rgb_order: GRB
+
