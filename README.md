@@ -17,7 +17,7 @@ library, which you can also use in firmware of your own.
 
 - An ESP32 (ESP32, -S2, -S3, -C3, -C6) with the `esp-idf` framework.
 - vØrk 0.5.0 or newer on at least one of your own devices: a PC, a phone or
-  a server (until 0.5.0 is released, a build of vØrk's `main`). Home
+  a server ([releases](https://github.com/vooteleaer/vork/releases)). Home
   Assistant's machine is the best place for it, and there's an
   [add-on](https://github.com/vooteleaer/vork-home-assistant). See
   [vØrk's README](https://github.com/vooteleaer/vork#install).
