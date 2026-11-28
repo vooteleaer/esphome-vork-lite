@@ -10,8 +10,8 @@ run, no WireGuard keys to copy. Only your devices get through.
 It's built on the [vork-lite](https://github.com/vooteleaer/vork-lite)
 library, which you can also use in firmware of your own.
 
-**Status:** pre-release (v0.6.0). Tested on an ESP32-S3 with ESPHome
-2026.7 (ESP-IDF 5.5) and Home Assistant. Its version follows vØrk's: Lite 0.6 is released with vØrk 0.6 and works with it.
+**Status:** pre-release (v0.7.0). Tested on an ESP32-S3 with ESPHome
+2026.7 (ESP-IDF 5.5) and Home Assistant. Its version follows vØrk's: Lite 0.7 is released with vØrk 0.7 and works with it.
 
 ## What you need
 
@@ -39,7 +39,7 @@ esp32:
       loop_task_stack_size: 16384
 
 external_components:
-  - source: github://vooteleaer/esphome-vork-lite@v0.6.0
+  - source: github://vooteleaer/esphome-vork-lite@v0.7.0
     components: [vork_lite]
 
 wifi:
