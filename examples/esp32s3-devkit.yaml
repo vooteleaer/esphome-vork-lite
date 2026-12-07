@@ -17,7 +17,7 @@ esp32:
       loop_task_stack_size: 16384
 
 external_components:
-  - source: github://vooteleaer/esphome-vork-lite@v0.8.0
+  - source: github://vooteleaer/esphome-vork-lite@v0.9.0
     components: [vork_lite]
 
 logger:

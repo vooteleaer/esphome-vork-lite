@@ -36,7 +36,7 @@ CONF_LIBRARY = "library"
 
 # The vork-lite library this component is made for.
 LIBRARY_REPO = "https://github.com/vooteleaer/vork-lite.git"
-LIBRARY_REF = "v0.8.0"
+LIBRARY_REF = "v0.9.0"
 
 
 def _key(value):
